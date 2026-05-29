@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Midnight Café</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div
+      class="progress"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="progress__bar js-progress-bar"></div>
+    </div>
+
+    <header class="header js-header">
+      <div class="header__inner">
+        <a class="brand" href="#top" aria-label="The Midnight Café home">
+          <span class="brand__dot" aria-hidden="true">☾</span>
+          <span class="brand__text">Midnight Café</span>
+        </a>
+
+        <nav class="nav" aria-label="Cafe status">
+          <div class="nav__pill" aria-label="Favourites">
+            <span class="nav__pill-label">★</span>
+            <span class="js-fav-count" aria-label="Favourite count">0</span>
+          </div>
+
+          <button class="cart-btn js-cart-btn" type="button" aria-haspopup="dialog" aria-controls="orderDrawer">
+            <span class="cart-btn__icon" aria-hidden="true">🛒</span>
+            <span class="cart-btn__text">Order</span>
+            <span class="badge js-cart-count" aria-label="Cart item count">0</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Section 1 — Hero / Entrance -->
+      <section class="hero" aria-label="Entrance">
+        <div class="hero__content">
+          <div class="cup" aria-hidden="true">
+            <div class="steam" aria-hidden="true">
+              <span class="steam-wisp"></span>
+              <span class="steam-wisp"></span>
+              <span class="steam-wisp"></span>
+            </div>
+
+            <svg class="cup__svg" viewBox="0 0 240 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coffee cup">
+              <path
+                d="M48 64c0-10 8-18 18-18h86c10 0 18 8 18 18v52c0 20-16 36-36 36H84c-20 0-36-16-36-36V64Z"
+                fill="var(--chalk)"
+                opacity="0.95"
+              />
+              <path
+                d="M170 78h14c16 0 28 12 28 28s-12 28-28 28h-14"
+                fill="none"
+                stroke="var(--chalk)"
+                stroke-width="10"
+                stroke-linecap="round"
+                opacity="0.9"
+              />
+              <path
+                d="M64 130h118"
+                stroke="var(--deep)"
+                stroke-width="10"
+                stroke-linecap="round"
+                opacity="0.25"
+              />
+              <path
+                d="M58 152c12 10 29 16 50 16h30c21 0 38-6 50-16"
+                fill="none"
+                stroke="var(--chalk)"
+                stroke-width="10"
+                stroke-linecap="round"
+                opacity="0.55"
+              />
+            </svg>
+          </div>
+
+          <h1 class="hero__title">The Midnight Café</h1>
+          <p class="hero__sub">Open when the world is quiet.</p>
+
+          <button class="enter-btn js-enter" type="button">
+            Enter the Café →
+          </button>
+
+          <p class="hero__hint">Touch the menu, leave a note, change the mood.</p>
+        </div>
+      </section>
+
+      <!-- Section 2 — The Menu Board -->
+      <section class="section section--menu" id="menu" aria-label="Menu board">
+        <div class="section__head js-reveal">
+          <h2 class="section__title">Tonight’s Menu</h2>
+          <p class="section__lead">Chalky comforts, warm spells, and little bites.</p>
+        </div>
+
+        <div class="board">
+          <div class="tabs" role="tablist" aria-label="Menu categories">
+            <button class="tab is-active js-tab" type="button" role="tab" aria-selected="true" data-category="coffee">
+              ☕ Coffee
+            </button>
+            <button class="tab js-tab" type="button" role="tab" aria-selected="false" data-category="tea">
+              🍵 Tea
+            </button>
+            <button class="tab js-tab" type="button" role="tab" aria-selected="false" data-category="bakes">
+              🧁 Bakes
+            </button>
+            <button class="tab js-tab" type="button" role="tab" aria-selected="false" data-category="specials">
+              🌙 Specials
+            </button>
+          </div>
+
+          <div class="menu-grid" aria-live="polite">
+            <!-- Coffee -->
+            <article class="menu-card js-menu-item js-reveal" data-category="coffee" data-name="Midnight Espresso" data-price="3.5">
+              <div class="menu-card__icon" aria-hidden="true">☕</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Midnight Espresso</h3>
+                <p class="menu-card__desc">Inky, bold, and quietly brave. A tiny thunderstorm in a cup.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$3.50</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Midnight Espresso">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="coffee" data-name="Starlight Latte" data-price="5.0">
+              <div class="menu-card__icon" aria-hidden="true">✨</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Starlight Latte</h3>
+                <p class="menu-card__desc">Silky milk, soft caramel notes, and a glow that follows you home.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$5.00</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Starlight Latte">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="coffee" data-name="Foggy Flat White" data-price="4.75">
+              <div class="menu-card__icon" aria-hidden="true">🌫️</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Foggy Flat White</h3>
+                <p class="menu-card__desc">Comfortingly smooth, like a quiet streetlamp in drizzle.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$4.75</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Foggy Flat White">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="coffee" data-name="Sleepy Bear Mocha" data-price="5.5">
+              <div class="menu-card__icon" aria-hidden="true">🐻</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Sleepy Bear Mocha</h3>
+                <p class="menu-card__desc">Cocoa + espresso + a blanket of warmth. Hush now.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$5.50</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Sleepy Bear Mocha">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Tea -->
+            <article class="menu-card js-menu-item js-reveal" data-category="tea" data-name="Chamomile Dreams" data-price="4.25">
+              <div class="menu-card__icon" aria-hidden="true">🌼</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Chamomile Dreams</h3>
+                <p class="menu-card__desc">Golden calm with honeyed whispers. For soft thoughts.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$4.25</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Chamomile Dreams">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="tea" data-name="Rainy Earl Grey" data-price="4.5">
+              <div class="menu-card__icon" aria-hidden="true">🌧️</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Rainy Earl Grey</h3>
+                <p class="menu-card__desc">Bergamot and mist. Smells like letters you never sent.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$4.50</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Rainy Earl Grey">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="tea" data-name="Forest Matcha" data-price="5.25">
+              <div class="menu-card__icon" aria-hidden="true">🍃</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Forest Matcha</h3>
+                <p class="menu-card__desc">Velvety green, mossy magic, and a clean morning feeling.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$5.25</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Forest Matcha">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="tea" data-name="Hibiscus Blush" data-price="4.95">
+              <div class="menu-card__icon" aria-hidden="true">🌺</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Hibiscus Blush</h3>
+                <p class="menu-card__desc">Tart, rosy, and bright. A tiny sunset in a mug.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$4.95</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Hibiscus Blush">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Bakes -->
+            <article class="menu-card js-menu-item js-reveal" data-category="bakes" data-name="Brown Butter Croissant" data-price="4.75">
+              <div class="menu-card__icon" aria-hidden="true">🥐</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Brown Butter Croissant</h3>
+                <p class="menu-card__desc">Flaky layers, toasted warmth, and a little hush of sugar.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$4.75</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Brown Butter Croissant">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="bakes" data-name="Salted Caramel Cookie" data-price="3.25">
+              <div class="menu-card__icon" aria-hidden="true">🍪</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Salted Caramel Cookie</h3>
+                <p class="menu-card__desc">Chewy edges, caramel pockets, and a sprinkle of sparkle-salt.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$3.25</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Salted Caramel Cookie">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="bakes" data-name="Cardamom Toast" data-price="3.95">
+              <div class="menu-card__icon" aria-hidden="true">🍞</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Cardamom Toast</h3>
+                <p class="menu-card__desc">Buttery crunch with warm spice. Like a friendly spell.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$3.95</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Cardamom Toast">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="bakes" data-name="Blueberry Muffin" data-price="3.85">
+              <div class="menu-card__icon" aria-hidden="true">🫐</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Blueberry Muffin</h3>
+                <p class="menu-card__desc">Soft crumb, sweet berries, and a smile in every bite.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$3.85</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Blueberry Muffin">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Specials -->
+            <article class="menu-card js-menu-item js-reveal" data-category="specials" data-name="The Witch's Brew" data-price="6.25">
+              <div class="menu-card__icon" aria-hidden="true">🧙</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">The Witch's Brew</h3>
+                <p class="menu-card__desc">Rotating daily special. Ask the candle what it remembers.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$6.25</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite The Witch's Brew">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="specials" data-name="Cloud Nine" data-price="6.0">
+              <div class="menu-card__icon" aria-hidden="true">☁️</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Cloud Nine</h3>
+                <p class="menu-card__desc">Seasonal sips with soft sweetness. Feels like floating.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$6.00</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Cloud Nine">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="specials" data-name="Ember Cider" data-price="5.75">
+              <div class="menu-card__icon" aria-hidden="true">🔥</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Ember Cider</h3>
+                <p class="menu-card__desc">Apple warmth with a glowing finish. Like holding a lantern.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$5.75</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Ember Cider">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="menu-card js-menu-item js-reveal" data-category="specials" data-name="Moonbeam Chai" data-price="5.95">
+              <div class="menu-card__icon" aria-hidden="true">🌙</div>
+              <div class="menu-card__main">
+                <h3 class="menu-card__title">Moonbeam Chai</h3>
+                <p class="menu-card__desc">Spiced, creamy, and gentle — a night sky you can sip.</p>
+              </div>
+              <div class="menu-card__meta">
+                <div class="menu-card__price">$5.95</div>
+                <div class="menu-card__actions">
+                  <button class="fav-btn js-fav" type="button" aria-label="Favourite Moonbeam Chai">☆</button>
+                  <button class="add-btn js-add" type="button">Add to Order</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 — Your Order Sidebar / Drawer -->
+      <aside class="drawer js-order-drawer" id="orderDrawer" role="dialog" aria-label="Your order" aria-modal="false">
+        <div class="drawer__panel" role="document">
+          <div class="drawer__head">
+            <h2 class="drawer__title">Your Order</h2>
+            <button class="drawer__close js-drawer-close" type="button" aria-label="Close order">×</button>
+          </div>
+
+          <div class="drawer__body">
+            <div class="drawer__empty js-empty">
+              <svg class="moon" viewBox="0 0 220 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sleepy moon illustration">
+                <path
+                  d="M148 20c-30 8-54 36-54 70 0 40 32 72 72 72 12 0 24-3 34-8-14 18-36 30-61 30-42 0-76-34-76-76 0-36 25-66 59-74-1-5 6-12 26-14Z"
+                  fill="var(--chalk)"
+                  opacity="0.9"
+                />
+                <circle cx="150" cy="78" r="6" fill="var(--deep)" opacity="0.25" />
+                <path d="M145 96c6 6 14 6 20 0" stroke="var(--deep)" stroke-width="6" stroke-linecap="round" opacity="0.25" fill="none" />
+                <path d="M40 58c10 0 18 8 18 18" stroke="var(--chalk)" stroke-width="6" stroke-linecap="round" opacity="0.45" fill="none" />
+                <path d="M26 92c12 0 22 10 22 22" stroke="var(--chalk)" stroke-width="6" stroke-linecap="round" opacity="0.28" fill="none" />
+              </svg>
+              <p class="drawer__empty-text">Nothing here yet… the café is waiting 🌙</p>
+            </div>
+
+            <ul class="order-list js-order-list" aria-label="Order items"></ul>
+          </div>
+
+          <div class="drawer__foot">
+            <div class="total">
+              <span class="total__label">Total</span>
+              <span class="total__value js-total">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Section 4 — The Mood Board / Vibe Toggle -->
+      <section class="section section--mood" aria-label="Mood board">
+        <div class="section__head js-reveal">
+          <h2 class="section__title">Set the Mood</h2>
+          <p class="section__lead">Change the whole café with one touch.</p>
+        </div>
+
+        <div class="moods" role="group" aria-label="Atmosphere">
+          <button class="mood-btn js-mood" type="button" data-mood="candlelight">🕯️ Candlelight</button>
+          <button class="mood-btn js-mood" type="button" data-mood="rainy">🌧️ Rainy Night</button>
+          <button class="mood-btn js-mood" type="button" data-mood="garden">🌿 Garden Morning</button>
+        </div>
+      </section>
+
+      <!-- Section 5 — The Guestbook -->
+      <section class="section section--guestbook" aria-label="Guestbook">
+        <div class="section__head js-reveal">
+          <h2 class="section__title">Guestbook</h2>
+          <p class="section__lead">Leave a note for the night shift.</p>
+        </div>
+
+        <div class="guestbook">
+          <form class="form js-guestbook-form" novalidate>
+            <div class="field">
+              <label class="label" for="guestName">Name</label>
+              <input class="input js-name" id="guestName" name="name" type="text" maxlength="40" autocomplete="nickname" />
+              <span class="field-error js-error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field">
+              <div class="field__row">
+                <label class="label" for="guestMessage">Message</label>
+                <span class="counter js-counter" aria-live="polite">0 / 150</span>
+              </div>
+              <textarea
+                class="textarea js-message"
+                id="guestMessage"
+                name="message"
+                rows="4"
+                placeholder="Tell the café what you’re dreaming about…"
+              ></textarea>
+              <span class="field-error js-error-message" aria-live="polite"></span>
+            </div>
+
+            <button class="note-btn" type="submit">Leave a Note 📝</button>
+          </form>
+
+          <div class="entries">
+            <h3 class="entries__title js-reveal">Notes in the Margin</h3>
+            <div class="entries__grid js-entries" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Made for the quiet hours. Not a real business site.</p>
+      </footer>
+    </main>
+  </body>
+</html>
